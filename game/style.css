@@ -1,0 +1,117 @@
+/* Letterlink — warm paper-and-ink look, big readable letters. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #f6ead2;
+  background-image: radial-gradient(#e8d5ae 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: #2b2118;
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+#app { max-width: 880px; margin: 0 auto; padding: 18px 22px 40px; }
+.hidden { display: none !important; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 3px solid #2b2118; padding-bottom: 10px; flex-wrap: wrap; gap: 8px;
+}
+.brand { font-size: 30px; font-weight: bold; letter-spacing: 2px; }
+.brand span, h1 span { color: #c2410c; }
+.topstats { display: flex; gap: 18px; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
+.label { font-family: Verdana, sans-serif; font-size: 10px; letter-spacing: 2px; color: #7a6a55; }
+.value { font-size: 22px; font-weight: bold; }
+.value.big { font-size: 34px; }
+
+.screen { padding-top: 18px; }
+h1 { font-size: 56px; margin: 6px 0 4px; letter-spacing: 3px; text-align: center; }
+.tagline { text-align: center; font-style: italic; font-size: 19px; margin: 4px 0 18px; color: #5b4632; }
+
+.howto {
+  background: #fffdf6; border: 2px solid #2b2118; border-radius: 12px;
+  padding: 6px 22px 12px; box-shadow: 5px 5px 0 #2b2118; margin-bottom: 20px;
+}
+.howto h2 { font-family: Verdana, sans-serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin: 12px 0 4px; }
+.howto ol { margin: 6px 0; padding-left: 22px; line-height: 1.65; font-size: 16px; }
+.controls { font-size: 15px; background: #fdf0d5; border-radius: 8px; padding: 8px 12px; }
+.values-note { text-align: center; font-size: 13px; color: #7a6a55; margin-top: 14px; }
+
+.bigbtn {
+  display: block; margin: 10px auto; padding: 14px 34px; font-size: 20px; font-family: Verdana, sans-serif;
+  font-weight: bold; color: #fffdf6; background: #c2410c; border: 2px solid #2b2118; border-radius: 10px;
+  box-shadow: 4px 4px 0 #2b2118; cursor: pointer;
+}
+.bigbtn:hover { background: #ea580c; }
+.bigbtn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #2b2118; }
+.bigbtn.small { display: inline-block; margin: 0; padding: 12px 20px; font-size: 17px; }
+.ghostbtn {
+  padding: 12px 16px; font-size: 16px; font-family: Verdana, sans-serif; background: #fffdf6;
+  border: 2px solid #2b2118; border-radius: 10px; cursor: pointer;
+}
+.ghostbtn:hover { background: #fdf0d5; }
+
+.chainbar { text-align: center; margin-bottom: 8px; }
+.chain-label, .played-label { font-family: Verdana, sans-serif; font-size: 11px; letter-spacing: 2px; color: #7a6a55; }
+.chain { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; min-height: 34px; }
+.chain-word {
+  background: #2b2118; color: #fffdf6; font-weight: bold; font-size: 16px;
+  padding: 5px 10px; border-radius: 7px; text-transform: uppercase; letter-spacing: 1px;
+}
+.chain-word:last-child { background: #c2410c; }
+.chain-arrow { align-self: center; color: #c2410c; font-weight: bold; }
+
+.current { text-align: center; margin: 10px 0 4px; }
+.current-word { font-size: 64px; font-weight: bold; letter-spacing: 8px; text-transform: uppercase; line-height: 1; }
+.current-word .last { color: #c2410c; text-decoration: underline; }
+.current-hint { font-size: 18px; margin-top: 6px; }
+.need {
+  display: inline-block; background: #c2410c; color: #fff; font-weight: bold; font-size: 22px;
+  width: 34px; height: 34px; line-height: 34px; border-radius: 8px; text-align: center;
+}
+
+.bonus { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0; }
+.bonus-label { font-family: Verdana, sans-serif; font-size: 11px; letter-spacing: 2px; color: #7a6a55; }
+.bonus-tile {
+  display: inline-block; width: 44px; height: 44px; line-height: 44px; text-align: center;
+  font-size: 28px; font-weight: bold; color: #3f2d00; background: #fbbf24;
+  border: 2px solid #2b2118; border-radius: 9px; box-shadow: 3px 3px 0 #2b2118;
+}
+.bonus-text { font-size: 15px; font-style: italic; color: #5b4632; }
+
+.timer {
+  position: relative; height: 26px; background: #fffdf6; border: 2px solid #2b2118;
+  border-radius: 13px; overflow: hidden; margin: 8px 0 14px;
+}
+.timer-fill { height: 100%; background: #16a34a; width: 100%; transition: width 0.1s linear; }
+.timer-fill.low { background: #dc2626; }
+.timer-text {
+  position: absolute; inset: 0; text-align: center; line-height: 24px;
+  font-family: Verdana, sans-serif; font-size: 13px; font-weight: bold;
+}
+
+#guess-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+#guess {
+  flex: 1 1 260px; max-width: 380px; padding: 12px 16px; font-size: 22px; font-family: Georgia, serif;
+  text-transform: uppercase; letter-spacing: 2px; border: 2px solid #2b2118; border-radius: 10px;
+  background: #fffdf6; outline: none;
+}
+#guess:focus { border-color: #c2410c; box-shadow: 0 0 0 3px #fbbf24; }
+#guess.shake { animation: shake 0.3s; border-color: #dc2626; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.feedback { text-align: center; font-size: 18px; min-height: 26px; margin: 12px 0 2px; }
+.feedback.good { color: #15803d; font-weight: bold; }
+.feedback.bad { color: #b91c1c; font-weight: bold; }
+.hint-line { text-align: center; font-size: 16px; color: #92400e; min-height: 22px; margin: 2px 0; font-style: italic; }
+
+.played { margin-top: 16px; text-align: center; }
+.played-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; min-height: 30px; }
+.played-word {
+  background: #fffdf6; border: 1.5px solid #2b2118; border-radius: 7px; padding: 4px 9px;
+  font-size: 15px; text-transform: uppercase; letter-spacing: 1px;
+}
+.played-word b { color: #c2410c; }
+
+.final { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; margin: 18px 0; }
+.final-stat { display: flex; flex-direction: column; align-items: center; min-width: 120px; }
